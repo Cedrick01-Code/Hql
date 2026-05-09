@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HQEP - Hospital Queue Elimination Platform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#707880",
+                        "primary": "#006193",
+                        "inverse-on-surface": "#e8f2ff",
+                        "tertiary": "#006a35",
+                        "surface-container": "#e3efff",
+                        "on-tertiary-fixed": "#00210c",
+                        "on-tertiary-container": "#f6fff4",
+                        "on-primary-fixed-variant": "#004b73",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#5cb8fd",
+                        "tertiary-container": "#008645",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#006497",
+                        "surface-dim": "#c9dcf3",
+                        "secondary-fixed-dim": "#92ccff",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#cce5ff",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#091d2e",
+                        "on-secondary-container": "#00476e",
+                        "on-tertiary-fixed-variant": "#005228",
+                        "on-primary-fixed": "#001e31",
+                        "secondary-fixed": "#cce5ff",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#fdfcff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f7f9ff",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#c0c7d1",
+                        "on-surface": "#091d2e",
+                        "primary-fixed-dim": "#92ccff",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#d1e4fb",
+                        "tertiary-fixed": "#7efba4",
+                        "surface": "#f7f9ff",
+                        "secondary": "#006397",
+                        "inverse-surface": "#203243",
+                        "on-surface-variant": "#40484f",
+                        "surface-container-highest": "#d1e4fb",
+                        "tertiary-fixed-dim": "#61de8a",
+                        "on-secondary-fixed": "#001d31",
+                        "surface-container-high": "#d9eaff",
+                        "on-secondary-fixed-variant": "#004b73",
+                        "inverse-primary": "#92ccff",
+                        "surface-container-low": "#edf4ff",
+                        "background": "#f7f9ff",
+                        "primary-container": "#207ab3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "sm": "12px",
+                        "gutter": "24px",
+                        "xl": "32px",
+                        "xxl": "48px",
+                        "margin": "32px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "h2": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "data-tabular": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h3": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h2": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "h1": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.55", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "data-tabular": ["14px", {"lineHeight": "1", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "1.45", "fontWeight": "400"}],
+                        "h3": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(247, 249, 255, 0.9) 0%, rgba(227, 239, 255, 0.8) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md">
+<!-- TopNavBar -->
+<nav class="w-full sticky top-0 z-50 bg-[#f8fafc] dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
+<div class="flex justify-between items-center px-6 md:px-12 py-4 max-w-[1440px] mx-auto">
+<div class="text-2xl font-bold text-blue-700 dark:text-blue-400 tracking-tighter">HQEP</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-blue-600 dark:text-blue-400 font-bold border-b-2 border-blue-600 pb-1 font-['Inter'] text-sm tracking-wide transition-colors duration-200" href="#">Platform</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium font-['Inter'] text-sm tracking-wide hover:text-blue-700 dark:hover:text-blue-300 transition-colors duration-200" href="#">How it Works</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium font-['Inter'] text-sm tracking-wide hover:text-blue-700 dark:hover:text-blue-300 transition-colors duration-200" href="#">Solutions</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium font-['Inter'] text-sm tracking-wide hover:text-blue-700 dark:hover:text-blue-300 transition-colors duration-200" href="#">Resources</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:block px-4 py-2 text-slate-600 dark:text-slate-400 font-medium font-['Inter'] text-sm tracking-wide hover:text-blue-700 active:scale-95 transition-all">Login</button>
+<button class="px-6 py-2 bg-primary text-on-primary rounded-lg font-bold font-['Inter'] text-sm tracking-wide shadow-md active:scale-95 transition-all">Book a Demo</button>
+</div>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[870px] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="Wide shot of a modern, brightly lit hospital lobby with minimalist architecture, floor-to-ceiling glass, and a clean, serene clinical atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJZkd6dEJIvn-YO9yp858hJwc4NvfGp2HycPGt7fjJHN9dwS_-1Hlrz4JUJjJ6BDtXfgaym95EhmtbGcY4RdLo4q6QCLAU14K--DAuJNkRYIgewOj8WKJToOLLBuf3ApFyNCWk-bmdaFdNHyOzW6wfXAkYie2fewCt-LypG2i7ETeFZhM1JO9hcnLavgB05VRUpHipQwPAVd0Lxz6doYhZsGeu-03oWK5wIbq1VJkH96o9EyCu6HktD-9p0VCKYhKNRy_POf3XJKA"/>
+<div class="absolute inset-0 bg-white/60 backdrop-blur-[2px]"></div>
+</div>
+<div class="relative z-10 max-w-[1440px] mx-auto px-6 md:px-12 w-full">
+<div class="max-w-2xl">
+<span class="inline-block bg-primary/10 text-primary px-3 py-1 rounded-full font-label-caps text-label-caps mb-4 uppercase tracking-widest">Healthcare Evolution</span>
+<h1 class="font-h1 text-h1 text-on-surface mb-6 leading-tight">Wait-Free Healthcare is Here</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 max-w-xl">HQEP orchestrates patient flow with mathematical precision, eliminating waiting rooms and reducing clinician burnout through intelligent queue management.</p>
+<div class="flex flex-wrap gap-4">
+<button class="px-8 py-4 bg-primary text-on-primary rounded-lg font-h3 text-body-md hover:bg-primary-container shadow-lg transition-all active:scale-95">For Patients</button>
+<button class="px-8 py-4 bg-white border-2 border-primary text-primary rounded-lg font-h3 text-body-md hover:bg-primary/5 transition-all active:scale-95">For Hospitals</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Key Benefits - Bento Grid -->
+<section class="py-xxl bg-surface">
+<div class="max-w-[1440px] mx-auto px-6 md:px-12">
+<div class="text-center mb-16">
+<h2 class="font-h2 text-h2 text-on-surface mb-4">Precision Flow Management</h2>
+<p class="font-body-md text-on-surface-variant max-w-2xl mx-auto">Our platform integrates directly with hospital HIS systems to provide a seamless transition from home to treatment.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- Benefit 1 -->
+<div class="bg-white p-lg rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant hover:shadow-md transition-shadow">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined" data-icon="qr_code_2">qr_code_2</span>
+</div>
+<h3 class="font-h3 text-h3 mb-3">Scheduled Entry via QR</h3>
+<p class="font-body-sm text-on-surface-variant">Patients receive a unique QR code tied to a specific entry window, ensuring minimal density in physical waiting areas.</p>
+</div>
+<!-- Benefit 2 -->
+<div class="bg-white p-lg rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant hover:shadow-md transition-shadow">
+<div class="w-12 h-12 bg-tertiary/10 rounded-lg flex items-center justify-center text-tertiary mb-6">
+<span class="material-symbols-outlined" data-icon="tactic">tactic</span>
+</div>
+<h3 class="font-h3 text-h3 mb-3">Real-time Wait Estimates</h3>
+<p class="font-body-sm text-on-surface-variant">AI-driven predictive modeling provides patient arrival times based on live treatment progress and staff availability.</p>
+</div>
+<!-- Benefit 3 -->
+<div class="bg-white p-lg rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant hover:shadow-md transition-shadow">
+<div class="w-12 h-12 bg-error/10 rounded-lg flex items-center justify-center text-error mb-6">
+<span class="material-symbols-outlined" data-icon="emergency">emergency</span>
+</div>
+<h3 class="font-h3 text-h3 mb-3">Emergency Surge Protection</h3>
+<p class="font-body-sm text-on-surface-variant">Automatic rerouting and scheduling adjustments during critical events to maintain trauma center readiness.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- How it Works -->
+<section class="py-xxl bg-surface-container-low">
+<div class="max-w-[1440px] mx-auto px-6 md:px-12">
+<div class="flex flex-col md:flex-row items-center gap-xxl">
+<div class="flex-1">
+<h2 class="font-h2 text-h2 mb-8">How it Works</h2>
+<div class="space-y-8">
+<div class="flex gap-md">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">1</div>
+<div>
+<h4 class="font-h3 text-body-md font-bold mb-1">Digital Triage</h4>
+<p class="font-body-sm text-on-surface-variant">Patients enter symptoms and urgency level through our secure mobile interface before leaving home.</p>
+</div>
+</div>
+<div class="flex gap-md">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">2</div>
+<div>
+<h4 class="font-h3 text-body-md font-bold mb-1">Smart Appointment</h4>
+<p class="font-body-sm text-on-surface-variant">The system assigns a precise "Just-in-Time" arrival slot based on real-time clinical throughput.</p>
+</div>
+</div>
+<div class="flex gap-md">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">3</div>
+<div>
+<h4 class="font-h3 text-body-md font-bold mb-1">Zero-Wait Check-in</h4>
+<p class="font-body-sm text-on-surface-variant">Arrive at the hospital, scan your QR code, and proceed directly to your assigned consultation room.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-1">
+<div class="relative p-gutter bg-white rounded-xxl shadow-xl">
+<img class="rounded-xl w-full h-auto" data-alt="Close up of a person holding a smartphone displaying a clean healthcare app with a QR code and a countdown timer for a hospital appointment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANIQSsdLNa5e6u0CnL8b82DZDwrGA6aQdVqPfVrat8IqUGKthz-iU2YByXoEsOO8zPsDKUO8nFwypNrkcaZBrtvmcx08qoD758IeWw_PTX9ntEJcD9ZZE_mrYeio56QFQY4ROgCOt86Go0gjYIlbv7UwGPiUgQ0NqiGFjYUvX7M6ZohGCUmgXMrpCnv2NwmTGYONNvNok6kXCrT2thnrGrSbw0MJRhnKJuTsIhv6TvWos-wQVWyEDBuIewnRjE0cmB7QWud8O1ZDY"/>
+<div class="absolute -bottom-6 -right-6 bg-tertiary text-on-tertiary p-md rounded-lg shadow-lg">
+<p class="font-label-caps text-[10px] uppercase opacity-80">Live Flow Stat</p>
+<p class="font-h3 text-h3 leading-none">-84% Wait Time</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="py-xl bg-inverse-surface text-inverse-on-surface">
+<div class="max-w-[1440px] mx-auto px-6 md:px-12 grid grid-cols-2 md:grid-cols-4 gap-gutter text-center">
+<div>
+<p class="font-h1 text-h1 text-secondary-fixed">15M+</p>
+<p class="font-label-caps text-label-caps text-surface-dim uppercase">Patients Served</p>
+</div>
+<div>
+<p class="font-h1 text-h1 text-secondary-fixed">240+</p>
+<p class="font-label-caps text-label-caps text-surface-dim uppercase">Hospitals Integrated</p>
+</div>
+<div>
+<p class="font-h1 text-h1 text-secondary-fixed">12min</p>
+<p class="font-label-caps text-label-caps text-surface-dim uppercase">Average Wait Reduction</p>
+</div>
+<div>
+<p class="font-h1 text-h1 text-secondary-fixed">98%</p>
+<p class="font-label-caps text-label-caps text-surface-dim uppercase">Staff Satisfaction</p>
+</div>
+</div>
+</section>
+<!-- Trust Section -->
+<section class="py-xxl bg-white">
+<div class="max-w-[1440px] mx-auto px-6 md:px-12">
+<div class="text-center mb-12">
+<h2 class="font-h2 text-h2 text-on-surface">The Clinical Standard</h2>
+</div>
+<div class="flex flex-wrap justify-center items-center gap-xxl grayscale opacity-50">
+<div class="font-h3 text-on-surface-variant font-black">MAYOCLINIC</div>
+<div class="font-h3 text-on-surface-variant font-black">NHS</div>
+<div class="font-h3 text-on-surface-variant font-black">KaiserPermanente</div>
+<div class="font-h3 text-on-surface-variant font-black">ClevelandClinic</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-xxl">
+<div class="max-w-5xl mx-auto px-6 md:px-12 text-center bg-primary text-on-primary rounded-3xl p-xxl shadow-xl">
+<h2 class="font-h1 text-h1 mb-6">Ready to eliminate the wait?</h2>
+<p class="font-body-lg mb-8 max-w-2xl mx-auto opacity-90">Join the healthcare revolution. HQEP is HIPAA-compliant, HL7-ready, and can be deployed in under 30 days.</p>
+<div class="flex flex-wrap justify-center gap-md">
+<button class="bg-white text-primary px-xxl py-4 rounded-lg font-bold hover:bg-inverse-on-surface transition-colors active:scale-95">Get Started</button>
+<button class="bg-primary-container text-white border border-white/20 px-xxl py-4 rounded-lg font-bold hover:bg-primary/80 transition-colors active:scale-95">Contact Sales</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-8 py-12 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="text-lg font-black text-slate-900 dark:text-white uppercase tracking-tighter">HQEP</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-colors" href="#">Privacy Policy</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-colors" href="#">Terms of Service</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-colors" href="#">Patient FAQ</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-colors" href="#">Contact Support</a>
+</div>
+<div class="font-['Inter'] text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                © 2024 HQEP Platform. Precision Healthcare Solutions.
+            </div>
+</div>
+</footer>
+</body></html>

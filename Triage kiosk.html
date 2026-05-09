@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HQEP - Hospital Entrance Triage Scan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#92ccff",
+                      "on-secondary": "#ffffff",
+                      "inverse-primary": "#92ccff",
+                      "outline": "#707880",
+                      "surface-container": "#e3efff",
+                      "on-tertiary-fixed-variant": "#005228",
+                      "tertiary-fixed-dim": "#61de8a",
+                      "secondary-fixed": "#cce5ff",
+                      "on-tertiary-fixed": "#00210c",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#92ccff",
+                      "surface-tint": "#006497",
+                      "surface": "#f7f9ff",
+                      "on-error": "#ffffff",
+                      "surface-container-high": "#d9eaff",
+                      "on-tertiary": "#ffffff",
+                      "primary": "#006193",
+                      "on-background": "#091d2e",
+                      "surface-container-low": "#edf4ff",
+                      "on-secondary-fixed": "#001d31",
+                      "surface-dim": "#c9dcf3",
+                      "on-surface-variant": "#40484f",
+                      "inverse-on-surface": "#e8f2ff",
+                      "on-primary-fixed": "#001e31",
+                      "secondary-container": "#5cb8fd",
+                      "inverse-surface": "#203243",
+                      "surface-variant": "#d1e4fb",
+                      "on-surface": "#091d2e",
+                      "on-secondary-fixed-variant": "#004b73",
+                      "tertiary": "#006a35",
+                      "error": "#ba1a1a",
+                      "secondary": "#006397",
+                      "on-tertiary-container": "#f6fff4",
+                      "tertiary-fixed": "#7efba4",
+                      "on-primary-container": "#fdfcff",
+                      "primary-fixed": "#cce5ff",
+                      "on-primary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "background": "#f7f9ff",
+                      "outline-variant": "#c0c7d1",
+                      "surface-bright": "#f7f9ff",
+                      "tertiary-container": "#008645",
+                      "on-secondary-container": "#00476e",
+                      "surface-container-highest": "#d1e4fb"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "24px",
+                      "gutter": "24px",
+                      "md": "16px",
+                      "xl": "32px",
+                      "sm": "12px",
+                      "xs": "4px",
+                      "xxl": "48px",
+                      "base": "8px",
+                      "margin": "32px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "h1": ["Inter"],
+                      "data-tabular": ["Inter"],
+                      "h2": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "label-caps": ["Inter"],
+                      "h3": ["Inter"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "1.55", "fontWeight": "400"}],
+                      "h1": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "data-tabular": ["14px", {"lineHeight": "1", "fontWeight": "500"}],
+                      "h2": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "1.45", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "h3": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #f7f9ff;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar Component -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm font-['Inter'] antialiased tracking-tight">
+<div class="flex items-center gap-4">
+<span class="text-lg font-bold text-blue-700 dark:text-blue-400">HQEP</span>
+<div class="h-6 w-px bg-slate-200 mx-2"></div>
+<h1 class="font-h3 text-blue-600">Hospital Entrance - Triage Scan</h1>
+</div>
+<div class="hidden md:flex gap-6">
+<a class="text-blue-600 dark:text-blue-400 font-semibold border-b-2 border-blue-600 px-1 py-4" href="#">Queues</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 px-1 py-4 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">Metrics</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 px-1 py-4 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">Staff</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-50 p-2 rounded-full transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-50 p-2 rounded-full transition-colors" data-icon="account_circle">account_circle</button>
+</div>
+</header>
+<main class="flex-grow pt-24 pb-32 px-gutter max-w-[1440px] mx-auto w-full grid grid-cols-12 gap-gutter">
+<!-- Left Column: Scanning & Emergency Toggle -->
+<div class="col-span-12 lg:col-span-7 flex flex-col gap-gutter">
+<!-- Scan QR Code Section -->
+<section class="bg-white rounded-xl p-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant">
+<div class="flex items-center justify-between mb-xl">
+<h2 class="font-h2 text-primary">Scan QR Code</h2>
+<span class="material-symbols-outlined text-primary text-[48px]" data-icon="qr_code_scanner">qr_code_scanner</span>
+</div>
+<div class="flex flex-col gap-md">
+<label class="font-label-caps text-on-surface-variant">MANUAL ENTRY OR SCAN READY</label>
+<div class="flex gap-md">
+<input class="flex-grow text-h3 h-20 px-lg border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary bg-surface-container-lowest" placeholder="Patient ID or Scan Result..." type="text"/>
+<button class="bg-primary text-on-primary font-h3 px-xl rounded-lg h-20 active:scale-95 transition-transform shadow-md flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+                            Verify
+                        </button>
+</div>
+</div>
+</section>
+<!-- Triage Selection / Emergency Mode -->
+<section class="bg-white rounded-xl p-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant">
+<div class="flex items-center justify-between mb-xl">
+<div>
+<h2 class="font-h2 text-on-surface">Emergency Override</h2>
+<p class="font-body-md text-on-surface-variant">Select triage level for immediate admissions</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-20 h-10 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-1 after:left-1 after:bg-white after:rounded-full after:h-8 after:w-9 after:transition-all peer-checked:bg-error"></div>
+</label>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<button class="flex flex-col items-center justify-center gap-2 p-xl rounded-xl bg-red-800 text-white border-2 border-red-900 shadow-lg active:scale-95 transition-transform hover:bg-red-700">
+<span class="font-h3">P1 - Critical</span>
+<span class="font-body-sm opacity-90 uppercase tracking-widest">Resuscitation</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-xl rounded-xl bg-orange-600 text-white border-2 border-orange-700 shadow-lg active:scale-95 transition-transform hover:bg-orange-500">
+<span class="font-h3">P2 - Urgent</span>
+<span class="font-body-sm opacity-90 uppercase tracking-widest">Emergent</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-xl rounded-xl bg-yellow-400 text-on-background border-2 border-yellow-500 shadow-lg active:scale-95 transition-transform hover:bg-yellow-300">
+<span class="font-h3">P3 - Minor</span>
+<span class="font-body-sm opacity-90 uppercase tracking-widest">Urgent Care</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-xl rounded-xl bg-blue-600 text-white border-2 border-blue-700 shadow-lg active:scale-95 transition-transform hover:bg-blue-500">
+<span class="font-h3">P4 - Non-urgent</span>
+<span class="font-body-sm opacity-90 uppercase tracking-widest">Routine</span>
+</button>
+</div>
+</section>
+</div>
+<!-- Right Column: Result Display (Preview) & Status -->
+<div class="col-span-12 lg:col-span-5 flex flex-col gap-gutter">
+<!-- Result Card -->
+<section class="bg-tertiary-container text-on-tertiary-container rounded-xl p-xl shadow-xl flex flex-col items-center text-center">
+<div class="w-32 h-32 bg-white/20 rounded-full flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined text-[80px] text-on-tertiary-container" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h2 class="font-h1 mb-base">✓ APPROVED</h2>
+<p class="font-h3 opacity-90 mb-xl">Proceed to Green Zone</p>
+<div class="w-full bg-white/10 rounded-lg p-lg grid grid-cols-2 gap-4">
+<div class="text-left">
+<p class="font-label-caps opacity-70">WAIT TIME</p>
+<p class="font-h3 font-bold text-white">5 mins</p>
+</div>
+<div class="text-left border-l border-white/20 pl-4">
+<p class="font-label-caps opacity-70">DESTINATION</p>
+<p class="font-h3 font-bold text-white">Zone G-4</p>
+</div>
+</div>
+</section>
+<!-- Patient Quick Info (Contextual) -->
+<section class="bg-white rounded-xl p-lg border border-outline-variant shadow-sm">
+<div class="flex items-center gap-lg mb-md">
+<div class="w-16 h-16 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of a middle-aged male patient with a friendly expression in a clinical setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvrt0R-lY8LRcRSk28TyFfeFbFuDPHCdxYFXJgQoYbXWMfZIW3MT8fh-4GRAMQYsAMJUgMPR2Q-eCZPrAQKbWoP2n-mO6NP3W9M-SZ8j4_s23jSOzyZ6cXcFhvlYK8S1eRTWtsFjv1FclukL-HsMOayi2xlN4H0gC5YrzKF-9aTuvHPPdM8gEcvZQ51st10UswN6eycu0LRb698SEhrokZOmAbn3gxTSwQusRBwE2pIr-qywdD0lGjIWxNa8iSJEisICaaM--4Cno"/>
+</div>
+<div>
+<h3 class="font-h3">Sarah Jenkins</h3>
+<p class="text-on-surface-variant font-body-sm">ID: 8829-XJ • DOB: 04/12/1985</p>
+</div>
+</div>
+<div class="space-y-sm">
+<div class="flex justify-between p-sm bg-surface rounded">
+<span class="font-label-caps text-on-surface-variant">Symptoms</span>
+<span class="font-data-tabular">Acute Abdominal Pain</span>
+</div>
+<div class="flex justify-between p-sm bg-surface rounded">
+<span class="font-label-caps text-on-surface-variant">Pre-Arrival Score</span>
+<span class="font-data-tabular text-error font-bold">High Priority</span>
+</div>
+</div>
+</section>
+<!-- Map View -->
+<div class="bg-surface-container-high rounded-xl aspect-[4/3] overflow-hidden relative border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Stylized hospital floor plan map with clear pathways and color-coded zones highlighted for medical navigation" data-location="Hospital Site A" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgKa_ktBzmnYT0txUJeAg-MAjlvwTEYQK4MaOnj2jnL7PfTd4UHBz6NjPVO6YbIyVG6hjPUh0qlDY8YILkCt3M_dhRP6fIVl7JkAMOSqoliwiN7AbnIHdrDkZ9mTLPBxoY-I8CMCwx7QBbViZPPAW4o28cGRAWhGho7DryR9dfEgLh_3FP1Pw9Quyr0Fge2gv8kNFrFilkkzD8ddYd1G2BpCnkN7NX-fZO8tF6J0fsND7ACxzJmS9EftJBCo9-wNwa62gpXlZI_QY"/>
+<div class="absolute inset-0 bg-primary/10 flex items-center justify-center">
+<div class="bg-white px-lg py-sm rounded-full shadow-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="location_on" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="font-label-caps text-primary">Triage Entrance</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar Component -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-blue-500 transition-colors active:scale-90">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-200 rounded-xl px-3 py-1 transition-transform active:scale-90">
+<span class="material-symbols-outlined" data-icon="qr_code_2" style="font-variation-settings: 'FILL' 1;">qr_code_2</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Scan</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-blue-500 transition-colors active:scale-90">
+<span class="material-symbols-outlined" data-icon="hourglass_empty">hourglass_empty</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Status</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-blue-500 transition-colors active:scale-90">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Help</span>
+</button>
+</nav>
+</body></html>
