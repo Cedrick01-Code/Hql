@@ -9,3 +9,46 @@ function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHe
 function burst(x,y){const hue=Math.random()*360;for(let i=0;i<85;i++){const a=2*Math.PI*i/85,s=1.2+Math.random()*4.8;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:55+Math.random()*40,max:95,hue,size:1+Math.random()*2.5})}}
 function frame(){ctx.clearRect(0,0,innerWidth,innerHeight);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.99;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=`hsl(${p.hue} 100% 68%)`;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;if(Date.now()<until&&Math.random()<.09)burst(45+Math.random()*(innerWidth-90),45+Math.random()*innerHeight*.55);if(Date.now()<until||particles.length)raf=requestAnimationFrame(frame);else{ctx.clearRect(0,0,innerWidth,innerHeight);raf=null}}
 function launchFireworks(ms=7000){until=Date.now()+ms;burst(innerWidth*.25,innerHeight*.28);burst(innerWidth*.72,innerHeight*.25);if(!raf)frame()}document.getElementById('replayFireworks').addEventListener('click',()=>launchFireworks());
+
+
+// Gentle in-page install invitation. Browsers do not permit unsolicited
+// operating-system notifications to be used as install prompts.
+const installNudge = document.getElementById('installNudge');
+const installButton = document.getElementById('installButton');
+const dismissInstall = document.getElementById('dismissInstall');
+let installPromptEvent = null;
+let installDismissed = false;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function showInstallNudge() {
+  if (!isStandalone && !installDismissed && installNudge) installNudge.hidden = false;
+}
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  installPromptEvent = event;
+  showInstallNudge();
+});
+window.addEventListener('appinstalled', () => {
+  installNudge.hidden = true;
+  installPromptEvent = null;
+});
+if (!isStandalone) window.setTimeout(showInstallNudge, 1800);
+installButton?.addEventListener('click', async () => {
+  if (installPromptEvent) {
+    installPromptEvent.prompt();
+    await installPromptEvent.userChoice;
+    installPromptEvent = null;
+    installNudge.hidden = true;
+  } else if (isIOS) {
+    alert('To keep this little surprise on your phone: tap the Share button in Safari, then choose “Add to Home Screen”.');
+  } else {
+    alert('Open your browser menu and choose “Install app” or “Add to Home screen”, if available.');
+  }
+});
+dismissInstall?.addEventListener('click', () => {
+  installDismissed = true;
+  installNudge.hidden = true;
+});
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
