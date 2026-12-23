@@ -1,0 +1,19 @@
+{
+  "name": "Winter Wishes · IG",
+  "short_name": "IG Wishes",
+  "description": "A little Christmas and New Year surprise.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#071426",
+  "theme_color": "#081525",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/assets/ig-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
