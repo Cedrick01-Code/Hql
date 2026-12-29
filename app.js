@@ -72,12 +72,11 @@ if('IntersectionObserver'in window){
 let installPrompt=null;
 const installButton=document.getElementById('installApp');
 if(installButton){
-  window.addEventListener('beforeinstallprompt',event=>{
-    event.preventDefault();installPrompt=event;installButton.hidden=false;
-  });
-  window.addEventListener('appinstalled',()=>{installPrompt=null;installButton.textContent='Jeje is installed ✓';installButton.disabled=true;});
+  installButton.hidden=true;
+  window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installButton.hidden=false;});
+  window.addEventListener('appinstalled',()=>{installPrompt=null;installButton.hidden=true;});
   function playInstallSound(){try{const AudioContext=window.AudioContext||window.webkitAudioContext;if(!AudioContext)return;const audio=new AudioContext();[660,880].forEach((frequency,index)=>{const oscillator=audio.createOscillator(),gain=audio.createGain();oscillator.type='sine';oscillator.frequency.value=frequency;gain.gain.setValueAtTime(.0001,audio.currentTime+index*.11);gain.gain.exponentialRampToValueAtTime(.075,audio.currentTime+index*.11+.025);gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+index*.11+.22);oscillator.connect(gain);gain.connect(audio.destination);oscillator.start(audio.currentTime+index*.11);oscillator.stop(audio.currentTime+index*.11+.24);});setTimeout(()=>audio.close(),700);}catch{}}
-  installButton.addEventListener('click',async()=>{playInstallSound();if(!installPrompt){installButton.textContent='To install Jeje, open your browser menu and choose “Install app” or “Add to Home screen”.';return;}const promptEvent=installPrompt;installPrompt=null;await promptEvent.prompt();const choice=await promptEvent.userChoice;if(choice.outcome==='accepted')installButton.textContent='Installing Jeje…';else installButton.textContent='Install Jeje ✧';});
+  installButton.addEventListener('click',async()=>{if(!installPrompt)return;playInstallSound();const promptEvent=installPrompt;installPrompt=null;await promptEvent.prompt();const choice=await promptEvent.userChoice;if(choice.outcome==='accepted')installButton.hidden=true;else installPrompt=promptEvent;});
 }
 if('serviceWorker'in navigator){
   addEventListener('load',()=>navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
