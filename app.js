@@ -52,3 +52,15 @@ dismissInstall?.addEventListener('click', () => {
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 }
+
+const memoryDialog=document.getElementById('memoryDialog');
+const memoryImage=document.getElementById('memoryImage');
+const memoryVideo=document.getElementById('memoryVideo');
+document.querySelectorAll('.memory-open').forEach(button=>button.addEventListener('click',()=>{
+ const img=button.querySelector('img');memoryVideo.pause();memoryVideo.classList.remove('active-media');memoryImage.src=img.src;memoryImage.alt=img.alt;memoryImage.classList.add('active-media');memoryDialog.showModal();
+}));
+document.getElementById('playMemory').addEventListener('click',()=>{
+ memoryImage.classList.remove('active-media');memoryVideo.classList.add('active-media');memoryVideo.src='/assets/memories/1000015162.mp4';memoryDialog.showModal();memoryVideo.play().catch(()=>{});
+});
+document.getElementById('closeMemory').addEventListener('click',()=>{memoryVideo.pause();memoryDialog.close()});
+memoryDialog.addEventListener('click',event=>{if(event.target===memoryDialog){memoryVideo.pause();memoryDialog.close()}});

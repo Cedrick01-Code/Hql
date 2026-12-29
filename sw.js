@@ -1,5 +1,5 @@
-const CACHE='ig-winter-wishes-v1';
-const CORE=['/','/index.html','/styles.css','/app.js','/manifest.webmanifest','/assets/ig-icon.svg','/assets/snowy-forest-scene.svg'];
+const CACHE='ig-winter-wishes-v2';
+const CORE=['/','/index.html','/styles.css','/app.js','/manifest.webmanifest','/assets/ig-icon.svg','/assets/snowy-forest-scene.svg','/assets/memories/1000015149.webp','/assets/memories/1000015153.webp','/assets/memories/1000015359.webp','/assets/memories/1000015162.mp4'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;event.respondWith(caches.match(event.request).then(cached=>cached||fetch(event.request).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));}return response;})));});
