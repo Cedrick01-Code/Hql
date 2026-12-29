@@ -1,0 +1,19 @@
+{
+  "name": "Jeje",
+  "short_name": "Jeje",
+  "description": "A little universe of kindness, appreciation and New Year wishes.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#09071c",
+  "theme_color": "#09071c",
+  "icons": [
+    {
+      "src": "/jeje-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
